@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07513f">
+  <title>Checkout seguro | Passaporte Santa Catarina</title>
+  <meta name="description" content="Finalize a compra demonstrativa do Passaporte Santa Catarina com preenchimento automático de endereço via ViaCEP e opções visuais de pagamento.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://passaportesc.com.br/checkout.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"><script src="app.js" defer></script>
+</head>
+<body class="checkout-body">
+  <header class="checkout-header"><a class="brand" href="index.html"><span class="brand-mark">SC</span><span><strong>Passaporte</strong><small>Santa Catarina</small></span></a><span>Checkout protótipo</span></header>
+  <main class="checkout-page">
+    <div class="checkout-title"><a href="index.html">← Continuar comprando</a><h1>Finalizar compra</h1></div>
+    <form class="checkout-grid" data-checkout-form>
+      <div class="checkout-forms">
+        <fieldset><legend>1. Dados pessoais</legend><div class="form-grid"><label class="wide">Nome completo<input name="name" autocomplete="name" required></label><label>E-mail<input type="email" name="email" autocomplete="email" required></label><label>Telefone<input type="tel" name="phone" autocomplete="tel" required></label><label>CPF<input name="cpf" inputmode="numeric" placeholder="000.000.000-00" required></label></div></fieldset>
+        <fieldset><legend>2. Entrega via ViaCEP</legend><div class="form-grid"><label>CEP<input name="zip" inputmode="numeric" autocomplete="postal-code" placeholder="89010000" data-cep required></label><label>Bairro<input name="district" data-district required></label><label class="wide-address">Endereço<input name="address" autocomplete="street-address" data-address required></label><label>Número<input name="number" required></label><label>Complemento<input name="extra"></label><label>Cidade<input name="city" data-city required></label><label>Estado<input name="state" data-state maxlength="2" required></label></div><p class="form-feedback visible" data-cep-feedback>Digite o CEP para preencher o endereço automaticamente.</p></fieldset>
+        <fieldset>
+          <legend>3. Pagamento demonstrativo</legend>
+          <p class="secure-note">Protótipo visual: escolha uma forma de pagamento e preencha os campos de exemplo. Nenhuma cobrança real será feita.</p>
+          <div class="payment-options" role="radiogroup" aria-label="Forma de pagamento">
+            <label class="payment-card"><input type="radio" name="paymentMethod" value="pix" checked><span>Pix</span><small>QR Code / Chave Pix demonstrativa</small></label>
+            <label class="payment-card"><input type="radio" name="paymentMethod" value="boleto"><span>Boleto</span><small>Linha digitável demonstrativa</small></label>
+            <label class="payment-card"><input type="radio" name="paymentMethod" value="cartao"><span>Cartão débito/crédito</span><small>Campos visuais para cartão</small></label>
+          </div>
+
+          <div class="payment-panel active" data-payment-panel="pix">
+            <label>Chave Pix demonstrativa<input value="pix@passaportesc.com.br" readonly></label>
+            <label>Nome do recebedor<input value="Passaporte Santa Catarina" readonly></label>
+            <p class="mock-box">QR Code Pix ilustrativo</p>
+          </div>
+
+          <div class="payment-panel" data-payment-panel="boleto">
+            <label>CPF do pagador<input name="boletoCpf" placeholder="000.000.000-00"></label>
+            <label>Linha digitável demonstrativa<input value="34191.79001 01043.510047 91020.150008 8 00000000000000" readonly></label>
+          </div>
+
+          <div class="payment-panel" data-payment-panel="cartao">
+            <div class="form-grid">
+              <label class="wide">Nome impresso no cartão<input name="cardName" placeholder="Nome completo"></label>
+              <label class="wide">Número do cartão<input name="cardNumber" inputmode="numeric" placeholder="0000 0000 0000 0000"></label>
+              <label>Validade<input name="cardDate" placeholder="MM/AA"></label>
+              <label>CVV<input name="cardCvv" inputmode="numeric" placeholder="000"></label>
+              <label class="wide">Parcelamento<select name="installments"><option>1x sem juros</option><option>2x sem juros</option><option>3x sem juros</option></select></label>
+            </div>
+          </div>
+          <div id="payment-status" class="form-feedback"></div>
+        </fieldset>
+      </div>
+      <aside class="order-summary"><h2>Resumo do pedido</h2><div data-checkout-items></div><div class="summary-line"><span>Subtotal</span><strong data-checkout-subtotal>R$ 0,00</strong></div><div class="summary-line"><span>Entrega</span><strong>Grátis</strong></div><div class="summary-total"><span>Total</span><strong data-checkout-total>R$ 0,00</strong></div><button class="button primary full" type="submit" data-pay-button>Finalizar pedido demonstrativo</button><p class="trust-note">Este checkout é apenas visual para apresentação do protótipo.</p></aside>
+    </form>
+  </main><div data-shared-ui></div>
+</body>
+</html>
